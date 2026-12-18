@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self';" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Protected Personal Portfolio</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <canvas id="techCanvas" class="tech-canvas" aria-hidden="true"></canvas>
+  <!-- PASSWORD GATE SCREEN -->
+  <main id="gateScreen" class="gate-screen">
+    <div class="gate-topbar">
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" class="lang-btn active" data-lang="id">ID</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+
+    <section class="gate-card">
+      <div class="gate-badge">
+        <span class="pulse-dot"></span>
+        <span data-i18n="gateBadge">AKSES TERENKRIPSI AES-256-GCM</span>
+      </div>
+      <h1 class="gate-title" data-i18n="gateTitle">Portofolio Pribadi Terproteksi</h1>
+      <p class="gate-subtitle" data-i18n="gateSubtitle">
+        Halaman ini dilindungi enkripsi penuh. Masukkan kata sandi akses yang telah diberikan oleh pemilik.
+      </p>
+
+      <form id="unlockForm" autocomplete="off">
+        <div class="input-group">
+          <label for="passwordInput" class="input-label" data-i18n="passwordLabel">Kata Sandi Akses</label>
+          <div class="password-wrap">
+            <input
+              id="passwordInput"
+              type="password"
+              class="password-input"
+              required
+              data-i18n-placeholder="passwordPlaceholder"
+              placeholder="Masukkan kata sandi..."
+            />
+            <button type="button" id="togglePasswordBtn" class="toggle-eye" aria-label="Show password">EYE</button>
+          </div>
+        </div>
+        <button type="submit" id="unlockBtn" class="btn-primary" data-i18n="unlockBtn">Buka Portofolio</button>
+      </form>
+
+      <div id="gateError" class="gate-error hidden"></div>
+      <p class="gate-security-note" data-i18n="securityNote">
+        Data asli tidak tersimpan dalam bentuk teks biasa. Semua foto, riwayat, dan kontak hanya didekripsi secara lokal di browser Anda setelah sandi benar.
+      </p>
+    </section>
+  </main>
+
+  <!-- DECRYPTED PORTFOLIO VIEW -->
+  <div id="portfolioView" class="hidden">
+    <div id="prototypeBanner" class="prototype-banner hidden" data-i18n="prototypeBanner"></div>
+
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <a href="#about" class="brand">
+          <span class="brand-chip">&lt;/&gt;</span>
+          <span id="navBrandName">PORTO</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#about" data-i18n="navAbout">Profil</a>
+          <a href="#journey" data-i18n="navJourney">Perjalanan</a>
+          <a href="#skills" data-i18n="navSkills">Keahlian</a>
+          <a href="#hobbies" data-i18n="navHobbies">Hobi &amp; Favorit</a>
+          <a href="#works" data-i18n="navWorks">Karya &amp; Sertifikat</a>
+          <a href="#contact" data-i18n="navContact">Kontak</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" id="musicToggleBtn" class="btn-music" aria-label="Toggle Music">
+            <span class="eq-bars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </span>
+            <span id="musicLabel">Musik: OFF</span>
+          </button>
+          <div class="lang-switch" role="group" aria-label="Language switch">
+            <button type="button" class="lang-btn active" data-lang="id">ID</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
+          <button type="button" id="lockSessionBtn" class="btn-lock" data-i18n="lockBtn">Kunci Sesi</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO / IDENTITY -->
+      <section id="about" class="hero">
+        <div class="container hero-grid">
+          <div class="hero-card">
+            <div class="status-pill">
+              <span class="pulse-dot"></span>
+              <span data-i18n="statusEncrypted">Terdekripsi Lokal</span>
+            </div>
+            <h1 id="heroFullName" class="hero-name">-</h1>
+            <p id="heroTagline" class="hero-tagline">-</p>
+            <p id="heroBio" class="hero-bio">-</p>
+
+            <div class="identity-meta-grid">
+              <div class="meta-box">
+                <div class="meta-label" data-i18n="fullNameLabel">Nama Lengkap</div>
+                <div id="metaFullName" class="meta-value">-</div>
+              </div>
+              <div class="meta-box">
+                <div class="meta-label" data-i18n="nicknameLabel">Nama Panggilan</div>
+                <div id="metaNickname" class="meta-value">-</div>
+              </div>
+              <div class="meta-box">
+                <div class="meta-label" data-i18n="gameNameLabel">Nama Game (IGN)</div>
+                <div id="metaGameName" class="meta-value">-</div>
+              </div>
+              <div class="meta-box">
+                <div class="meta-label" data-i18n="universityLabel">Pendidikan Saat Ini</div>
+                <div id="metaUniversity" class="meta-value">-</div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="identity-card">
+            <div id="profilePhotoFrame" class="profile-photo-frame">
+              <img id="profilePhotoImg" alt="Profile Photo" />
+            </div>
+            <div id="profileIgnBadge" class="ign-badge">IGN: -</div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- JOURNEY / PLACES / SCHOOLS -->
+      <section id="journey" class="section">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker">01 // LIFE_LOG</div>
+            <h2 class="section-title" data-i18n="journeyTitle">Perjalanan Hidup, Tempat &amp; Pendidikan</h2>
+            <p class="section-subtitle" data-i18n="journeySubtitle"></p>
+          </div>
+
+          <div class="filter-tabs" id="journeyTabs">
+            <button type="button" class="filter-tab active" data-filter="all" data-i18n="tabAll">Semua</button>
+            <button type="button" class="filter-tab" data-filter="school" data-i18n="tabSchools">Sekolah</button>
+            <button type="button" class="filter-tab" data-filter="lived" data-i18n="tabLived">Tempat Tinggal</button>
+            <button type="button" class="filter-tab" data-filter="travel" data-i18n="tabTravel">Perjalanan</button>
+          </div>
+
+          <div id="journeyGrid" class="cards-grid-3"></div>
+        </div>
+      </section>
+
+      <!-- SKILLS: CODING + SPORTS -->
+      <section id="skills" class="section">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker">02 // CAPABILITIES</div>
+            <h2 class="section-title" data-i18n="skillsTitle">Keahlian Teknis &amp; Olahraga</h2>
+            <p class="section-subtitle" data-i18n="skillsSubtitle"></p>
+          </div>
+
+          <div class="cards-grid-2">
+            <div class="panel-box">
+              <h3 class="panel-heading" data-i18n="codingSkillsTitle">Keahlian Coding &amp; Teknologi</h3>
+              <div id="codingSkillsList"></div>
+            </div>
+            <div class="panel-box">
+              <h3 class="panel-heading" data-i18n="sportsSkillsTitle">Keahlian Olahraga</h3>
+              <div id="sportsSkillsList"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOBBIES & FAVORITE FOOD/DRINK -->
+      <section id="hobbies" class="section">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker">03 // LIFESTYLE</div>
+            <h2 class="section-title" data-i18n="hobbiesTitle">Hobi, Makanan &amp; Minuman Favorit</h2>
+            <p class="section-subtitle" data-i18n="hobbiesSubtitle"></p>
+          </div>
+
+          <h3 class="subgroup-title" data-i18n="hobbyGroupTitle">Hobi &amp; Minat</h3>
+          <div id="hobbiesGrid" class="cards-grid-3"></div>
+
+          <h3 class="subgroup-title" data-i18n="foodGroupTitle">Makanan &amp; Minuman Favorit</h3>
+          <div id="favoritesGrid" class="cards-grid-3"></div>
+        </div>
+      </section>
+
+      <!-- WORKS & CERTIFICATES -->
+      <section id="works" class="section">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker">04 // OUTPUT &amp; CREDENTIALS</div>
+            <h2 class="section-title" data-i18n="worksTitle">Karya, Proyek &amp; Sertifikat</h2>
+            <p class="section-subtitle" data-i18n="worksSubtitle"></p>
+          </div>
+
+          <h3 class="subgroup-title" data-i18n="projectsGroupTitle">Karya &amp; Proyek</h3>
+          <div id="projectsGrid" class="cards-grid-3"></div>
+
+          <h3 class="subgroup-title" data-i18n="certsGroupTitle">Sertifikat &amp; Pencapaian</h3>
+          <div id="certsGrid" class="cards-grid-3"></div>
+        </div>
+      </section>
+
+      <!-- CONTACTS & SOCIAL MEDIA -->
+      <section id="contact" class="section">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker">05 // SECURE_CHANNELS</div>
+            <h2 class="section-title" data-i18n="contactTitle">Kontak &amp; Sosial Media</h2>
+            <p class="section-subtitle" data-i18n="contactSubtitle"></p>
+          </div>
+
+          <div id="contactsGrid" class="contact-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span data-i18n="footerText">Portofolio Pribadi Terenkripsi</span>
+        <span>
+          <span data-i18n="lastUpdated">Pembaruan enkripsi terakhir</span>:
+          <strong id="encUpdatedAt">-</strong>
+        </span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- PHOTO LIGHTBOX -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+    <div class="lightbox-content">
+      <button type="button" id="lightboxClose" class="lightbox-close" aria-label="Close">✕</button>
+      <img id="lightboxImg" class="lightbox-img" alt="Preview" />
+      <div id="lightboxCaption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script src="js/crypto.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
